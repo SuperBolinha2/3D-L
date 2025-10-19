@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de RPG Star Fox - Estilo Militar (Interativa)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+        
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        
+        .page {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            page-break-after: always;
+            border: 2px solid #00ffff;
+            position: relative;
+        }
+        
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                #00ffff 20%, 
+                #00ffff 80%, 
+                transparent 100%);
+        }
+        
+        .corner-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ffff;
+        }
+        
+        .corner-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .corner-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+        .corner-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a7b 100%);
+            color: #00ffff;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            position: relative;
+        }
+        
+        .header::before {
+            content: '▶';
+            position: absolute;
+            left: -15px;
+            font-size: 30px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .header-nave {
+            background: linear-gradient(135deg, #5f1e1e 0%, #7b2d2d 100%);
+            color: #ff6b6b;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+        
+        .header-nave::before {
+            color: #ff6b6b;
+            text-shadow: 0 0 10px #ff6b6b;
+        }
+        
+        .photo-placeholder {
+            width: 100px;
+            height: 100px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            cursor: pointer; /* Adicionado para indicar que é clicável */
+            background-size: cover; /* Adicionado para a imagem preencher o espaço */
+            background-position: center; /* Adicionado para centralizar a imagem */
+            background-repeat: no-repeat; /* Adicionado para não repetir a imagem */
+        }
+        
+        .photo-placeholder::after {
+            content: '[ CLASSIFIED ]';
+            position: absolute;
+            bottom: 5px;
+            font-size: 8px;
+            color: #00ffff;
+        }
+        
+        .header-info {
+            flex: 1;
+        }
+        
+        .header-info h1 {
+            margin: 0 0 5px 0;
+            font-size: 24px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .header-info p {
+            margin: 3px 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .header-info input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ffff;
+            padding: 5px 8px;
+            font-size: 14px;
+            width: 100%;
+            margin: 3px 0;
+            color: #00ffff;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .header-nave .photo-placeholder {
+            border-color: #ff6b6b;
+        }
+        
+        .header-nave .photo-placeholder::after {
+            color: #ff6b6b;
+        }
+        
+        .header-nave input {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+        
+        .section {
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            background: linear-gradient(90deg, #1e3a5f 0%, transparent 100%);
+            color: #00ffff;
+            padding: 8px 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 4px solid #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            position: relative;
+        }
+        
+        .section-title::before {
+            content: '//';
+            margin-right: 10px;
+            color: #00ffff;
+        }
+        
+        .section-title-nave {
+            background: linear-gradient(90deg, #5f1e1e 0%, transparent 100%);
+            color: #ff6b6b;
+            border-left-color: #ff6b6b;
+            text-shadow: 0 0 10px #ff6b6b;
+        }
+        
+        .section-title-nave::before {
+            color: #ff6b6b;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        table.compact {
+            font-size: 12px;
+        }
+        
+        th {
+            background: rgba(0, 255, 255, 0.2);
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        
+        td {
+            padding: 8px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #ccc;
+        }
+        
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            padding: 4px;
+            font-size: 12px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.5);
+            color: #00ffff;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(0, 255, 255, 0.5);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #00ffff;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00ffff;
+            box-shadow: 0 0 5px #00ffff;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #00ffff;
+            margin-bottom: 3px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .stat-value input {
+            width: 60px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border: 1px solid #00ffff;
+            padding: 2px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #00ffff;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .inline-info {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 10px;
+            border-left: 4px solid #00ffff;
+            margin-bottom: 10px;
+            font-size: 13px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .inline-info-nave {
+            background: rgba(255, 107, 107, 0.1);
+            border-left-color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+        
+        .resources-box {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 12px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .resources-box p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #ffd700;
+        }
+        
+        strong {
+            color: #00ffff;
+            font-weight: 700;
+        }
+        
+        .editable-list {
+            min-height: 100px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .starfox-logo {
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', monospace;
+            font-size: 28px;
+            font-weight: 900;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff;
+        }
+        
+        .starfox-subtitle {
+            text-align: center;
+            font-size: 12px;
+            color: #00ffff;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            opacity: 0.7;
+        }
+        
+        .classification {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: bold;
+            border: 2px solid red;
+            transform: rotate(15deg);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 2px;
+        }
+        
+        /* Botões de adicionar/remover */
+        .btn-add, .btn-remove {
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: 'Orbitron', monospace;
+            font-size: 12px;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .btn-add:hover {
+            background: rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+        
+        .btn-remove {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+            color: #ff0000;
+            padding: 2px 8px;
+            font-size: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .btn-remove:hover {
+            background: rgba(255, 0, 0, 0.4);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+        
+        .btn-nave {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.2);
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn-nave:hover {
+            background: rgba(255, 107, 107, 0.4);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .table-controls {
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 10px;
+                background: white;
+                color: black;
+            }
+            .btn-add, .btn-remove {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="corner-decoration corner-tl"></div>
+    <div class="corner-decoration corner-tr"></div>
+    <div class="corner-decoration corner-bl"></div>
+    <div class="corner-decoration corner-br"></div>
+    
+    <div class="starfox-logo">★ Defensores De Lylat (3D&L) ★</div>
+    <div class="starfox-subtitle">CORNERIAN DEFENSE FORCE // PERSONNEL FILE</div>
+    
+    <div class="header">
+        <div class="photo-placeholder" id="pilot-photo-placeholder">FOTO<br>ID</div>
+        <input type="file" id="pilot-photo-upload" accept="image/*" style="display: none;">
+        
+        <div class="header-info">
+            <input type="text" placeholder="NOME DO PERSONAGEM" style="font-size: 20px; font-weight: bold;">
+            <input type="text" placeholder="Nome Real / Codinome">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" placeholder="Espécie" style="flex: 1;">
+                <input type="text" placeholder="Nível" style="width: 60px;">
+                <input type="text" placeholder="Ameaça" style="width: 60px;">
+            </div>
+            <input type="text" placeholder="Frase de Identificação" style="font-style: italic;">
+            <input type="text" placeholder="Perfil Operacional">
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <div>
+            <div class="section-title">Atributos</div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 9px;">Força (F)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 9px;">Habilidade (H)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 9px;">Resistência (R)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 9px;">Armadura (A)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 8px;">Poder de Fogo (PdF)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" style="font-size: 9px;">Carisma (C)</div>
+                    <div class="stat-value"><input type="number" value="0"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <div class="section-title">Status</div>
+            <table class="compact">
+                <tr>
+                    <td><strong>PV:</strong> <input type="text" style="width: 60px;" placeholder="Atual"> / <input type="text" style="width: 60px;" placeholder="Total"></td>
+                    <td><strong>PE:</strong> <input type="text" style="width: 60px;" placeholder="Atual"> / <input type="text" style="width: 60px;" placeholder="Total"></td>
+                </tr>
+                <tr>
+                    <td><strong>XP:</strong> <input type="text" style="width: 60px;" placeholder="Atual"> / <input type="text" style="width: 60px;" placeholder="Total"></td>
+                    <td><strong>Soma:</strong> <input type="text" style="width: 60px;" placeholder="Total"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><strong>Iniciativa:</strong> <input type="text" style="width: 150px;" placeholder="Valor"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Arquétipo</div>
+        <div class="inline-info">
+            <label style="font-weight: bold; color: #00ffff; margin-bottom: 5px; display: block;">Selecione o Arquétipo:</label>
+            <select id="arquetipo-select" onchange="loadArquetipo()" style="width: 100%; padding: 8px; background: rgba(0, 0, 0, 0.7); border: 2px solid #00ffff; color: #00ffff; font-family: 'Rajdhani', sans-serif; font-size: 14px; margin-bottom: 10px;">
+                <option value="">-- Escolha um Arquétipo --</option>
+                <option value="lider">Líder Nato</option>
+                <option value="competidor">Competidor Focado</option>
+                <option value="as">As Audacioso</option>
+                <option value="genio">Gênio da Gambiarra</option>
+                <option value="guardiao">Guardião Protetor</option>
+                <option value="vigarista">Vigarista Carismático</option>
+                <option value="sobrevivente">Sobrevivente Calejado</option>
+                <option value="estrategista">Estrategista Metódico</option>
+                <option value="custom">[ Customizado ]</option>
+            </select>
+            <div id="arquetipo-nome" style="font-weight: bold; margin-bottom: 5px; color: #00ffff;"></div>
+            • <strong>Bônus:</strong> <input type="text" id="arquetipo-bonus" placeholder="Descreva o bônus"><br>
+            • <strong>Penalidade:</strong> <input type="text" id="arquetipo-penalidade" placeholder="Descreva a penalidade">
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Talentos & Vantagens</div>
+        <table id="talentos-vantagens">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Efeito</th>
+                    <th style="width: 150px;">Custo (ou palavra-chave)</th>
+                    <th style="width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" placeholder="Nome do talento/vantagem"></td>
+                    <td><input type="text" placeholder="Efeito resumido"></td>
+                    <td><input type="text" placeholder="Ex: 2 PE, Única"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add" onclick="addTalentDisadvantageRow('talentos-vantagens')">+ Adicionar Talento</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Desvantagens</div>
+        <table id="desvantagens">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Efeito</th>
+                    <th style="width: 150px;">Custo (ou palavra-chave)</th>
+                    <th style="width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" placeholder="Nome da desvantagem"></td>
+                    <td><input type="text" placeholder="Efeito resumido"></td>
+                    <td><input type="text" placeholder="Ex: -1 Ponto"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add" onclick="addTalentDisadvantageRow('desvantagens')">+ Adicionar Desvantagem</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Armamento</div>
+        <table id="armamento-piloto">
+            <thead>
+                <tr>
+                    <th>Arma</th>
+                    <th>Dano</th>
+                    <th>Propriedades</th>
+                    <th style="width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" placeholder="Nome da arma"></td>
+                    <td><input type="text" placeholder="PdF +0"></td>
+                    <td><input type="text" placeholder="Propriedades"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add" onclick="addWeaponRow('armamento-piloto')">+ Adicionar Arma</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Equipamento Geral</div>
+        <table id="equipamento-geral">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Nome</th>
+                    <th>Descrição</th>
+                    <th style="width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" placeholder="Nome do item"></td>
+                    <td><input type="text" placeholder="Descrição do item"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add" onclick="addEquipmentRow('equipamento-geral')">+ Adicionar Item</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Recursos</div>
+        <div class="resources-box">
+            <p>
+                <strong>💰 Créditos:</strong> <input type="text" style="width: 100px; background: rgba(0,0,0,0.5); border-color: #ffd700; color: #ffd700;" placeholder="0 CSL">
+                <strong style="margin-left: 20px;">Devendo:</strong> <input type="text" style="width: 100px; background: rgba(0,0,0,0.5); border-color: #ff6b6b; color: #ff6b6b;" placeholder="0 CSL">
+            </p>
+            <p>
+                <strong>📦 Recursos Especiais:</strong>
+                <strong>Comum:</strong> <input type="text" style="width: 40px; background: rgba(0,0,0,0.5); border-color: #ffd700; color: #ffd700;" placeholder="0">
+                <strong style="margin-left: 8px;">Devendo:</strong> <input type="text" style="width: 40px; background: rgba(0,0,0,0.5); border-color: #ff6b6b; color: #ff6b6b;" placeholder="0">
+                <strong style="margin-left: 15px;">Raro:</strong> <input type="text" style="width: 40px; background: rgba(0,0,0,0.5); border-color: #ffd700; color: #ffd700;" placeholder="0">
+                <strong style="margin-left: 8px;">Devendo:</strong> <input type="text" style="width: 40px; background: rgba(0,0,0,0.5); border-color: #ff6b6b; color: #ff6b6b;" placeholder="0">
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="page">
+    <div class="corner-decoration corner-tl"></div>
+    <div class="corner-decoration corner-tr"></div>
+    <div class="corner-decoration corner-bl"></div>
+    <div class="corner-decoration corner-br"></div>
+    
+    <div class="starfox-logo" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b;">★ Defensores De Lylat (3D&L) ★</div>
+    <div class="starfox-subtitle" style="color: #ff6b6b;">ANGEL & DEMON SPECIFICATIONS // SPACECRAFT PROFILE</div>
+    
+    <div class="header header-nave">
+        <div class="photo-placeholder" id="ship-photo-placeholder">NAVE<br>ID</div>
+        <input type="file" id="ship-photo-upload" accept="image/*" style="display: none;">
+        <div class="header-info">
+            <input type="text" placeholder="NOME DA NAVE" style="font-size: 20px; font-weight: bold;">
+            <input type="text" placeholder="Nome do Piloto">
+            <input type="text" placeholder="Tipo de Nave / Classe">
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Perfil do Chassi</div>
+        <div class="two-columns">
+            <div>
+                <div class="stats-grid">
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 8px;">Habilidade (Nave)</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 8px;">Armadura (Nave)</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 8px;">Velocidade (Nave)</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 8px;">Energia (Nave)</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 8px;">Slots (Nave)</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b; background: rgba(255, 107, 107, 0.1);">
+                        <div class="stat-label" style="color: #ff6b6b; font-size: 9px;">Instinto</div>
+                        <div class="stat-value" style="color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b;"><input type="number" value="0" style="color: #ff6b6b; border-color: #ff6b6b;"></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table class="compact">
+                    <tr>
+                        <td><strong style="color: #ff6b6b;">Casco:</strong> <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="Atual"> / <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="Total"></td>
+                        <td><strong style="color: #ff6b6b;">Escudo:</strong> <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="Atual"> / <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="Total"></td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color: #ff6b6b;">Redução de Dano (RD):</strong> <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="0"></td>
+                        <td><strong style="color: #ff6b6b;">Iniciativa:</strong> <input type="text" style="width: 50px; color: #ff6b6b; border-color: #ff6b6b;" placeholder="Valor"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Instinto da Nave</div>
+        <div style="position: relative; margin-bottom: 10px;">
+            <input type="text" id="instinct-search" placeholder="Digite para buscar..." style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: rgba(255, 107, 107, 0.05); padding: 8px;">
+        </div>
+        <textarea id="instinct-description" placeholder="Descreva o instinto da nave..." style="min-height: 120px; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></textarea>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Manobras de Dogfight</div>
+        <table id="manobras-dogfight">
+            <thead>
+                <tr>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 30%;">Nome</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Descrição</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="position: relative;"><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" class="maneuver-search" placeholder="Digite para buscar..."></td>
+                    <td><textarea style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); min-height: 60px;" class="maneuver-description" placeholder="Descrição"></textarea></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+                <tr>
+                    <td style="position: relative;"><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" class="maneuver-search" placeholder="Digite para buscar..."></td>
+                    <td><textarea style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); min-height: 60px;" class="maneuver-description" placeholder="Descrição"></textarea></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add btn-nave" onclick="addManeuverRowWithAutocomplete('manobras-dogfight')">+ Adicionar Manobra</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Armamentos</div>
+        <table id="armamento-nave">
+            <thead>
+                <tr>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Arma</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Dano</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Alcance</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Propriedades</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add btn-nave" onclick="addShipWeaponRow('armamento-nave')">+ Adicionar Arma</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Sistemas de Guerra Eletrônica</div>
+        <table id="sistemas-ge">
+            <thead>
+                <tr>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 30%;">Nome</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Descrição</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Nome do sistema"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Descrição"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+                <tr>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Nome do sistema"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Descrição"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add btn-nave" onclick="addShipSystemRow('sistemas-ge')">+ Adicionar Sistema</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Upgrades Instalados</div>
+        <table id="upgrades">
+            <thead>
+                <tr>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 30%;">Nome</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b;">Descrição</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border-color: #ff6b6b; color: #ff6b6b; width: 50px;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Nome do upgrade"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Descrição"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+                <tr>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Nome do upgrade"></td>
+                    <td><input type="text" style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);" placeholder="Descrição"></td>
+                    <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="table-controls">
+            <button class="btn-add btn-nave" onclick="addShipSystemRow('upgrades')">+ Adicionar Upgrade</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Anotações de Combate</div>
+        <textarea placeholder="Espaço para anotações..." style="min-height: 100px; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></textarea>
+    </div>
+
+    <div class="section">
+        <div class="section-title section-title-nave">Reputação</div>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="background: rgba(255, 107, 107, 0.2); border: 2px solid #ff6b6b; color: #ff6b6b; padding: 10px; text-align: left; width: 40%;">Origem</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border: 2px solid #ff6b6b; color: #ff6b6b; padding: 10px; text-align: center; width: 15%;">Atual</th>
+                    <th style="background: rgba(255, 107, 107, 0.2); border: 2px solid #ff6b6b; color: #ff6b6b; padding: 10px; text-align: left; width: 45%;">Motivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; color: #ff6b6b;">Frota De Corneria</td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; text-align: center;"><input type="number" value="0" style="width: 60px; color: #ff6b6b; border-color: #ff6b6b; text-align: center; background: rgba(255, 107, 107, 0.1);"></td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px;"><input type="text" placeholder="Motivo da reputação" style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: transparent;"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; color: #ff6b6b;">Sindicatos De Venom</td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; text-align: center;"><input type="number" value="0" style="width: 60px; color: #ff6b6b; border-color: #ff6b6b; text-align: center; background: rgba(255, 107, 107, 0.1);"></td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px;"><input type="text" placeholder="Motivo da reputação" style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: transparent;"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; color: #ff6b6b;">Conglomerado de Mercenários</td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; text-align: center;"><input type="number" value="0" style="width: 60px; color: #ff6b6b; border-color: #ff6b6b; text-align: center; background: rgba(255, 107, 107, 0.1);"></td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px;"><input type="text" placeholder="Motivo da reputação" style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: transparent;"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; color: #ff6b6b;">Corporações</td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; text-align: center;"><input type="number" value="0" style="width: 60px; color: #ff6b6b; border-color: #ff6b6b; text-align: center; background: rgba(255, 107, 107, 0.1);"></td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px;"><input type="text" placeholder="Motivo da reputação" style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: transparent;"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; color: #ff6b6b;">Saurianos</td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px; text-align: center;"><input type="number" value="0" style="width: 60px; color: #ff6b6b; border-color: #ff6b6b; text-align: center; background: rgba(255, 107, 107, 0.1);"></td>
+                    <td style="border: 1px solid rgba(255, 107, 107, 0.3); padding: 8px;"><input type="text" placeholder="Motivo da reputação" style="width: 100%; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5); background: transparent;"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+// Dados dos Arquétipos
+const arquetipos = {
+    lider: { nome: "Líder Nato", bonus: "+1 em testes de Carisma para inspirar aliados", penalidade: "-1 em testes de Resistência contra provocações" },
+    competidor: { nome: "Competidor Focado", bonus: "+1 em PdF quando ataca o mesmo alvo da rodada anterior", penalidade: "-1 em testes sociais para cooperar com rivais" },
+    as: { nome: "As Audacioso", bonus: "+1 em Habilidade para manobras de voo arriscadas", penalidade: "-1 em todos os testes de Armadura" },
+    genio: { nome: "Gênio da Gambiarra", bonus: "+1 em testes para consertar ou entender tecnologia", penalidade: "-1 em testes de Força" },
+    guardiao: { nome: "Guardião Protetor", bonus: "+1 em A ou H ao usar a ação \"Proteger Aliado\"", penalidade: "-1 em testes para colocar seus interesses acima dos do grupo" },
+    vigarista: { nome: "Vigarista Carismático", bonus: "+1 em testes sociais para enganar ou negociar", penalidade: "-1 em R para manter o foco em tarefas longas" },
+    sobrevivente: { nome: "Sobrevivente Calejado", bonus: "+1 em R para suportar dor ou ambientes hostis", penalidade: "-1 em testes sociais para demonstrar empatia" },
+    estrategista: { nome: "Estrategista Metódico", bonus: "+1 em testes para analisar um oponente ou situação tática", penalidade: "-1 em testes de iniciativa" }
+};
+
+function loadArquetipo() {
+    const select = document.getElementById('arquetipo-select');
+    const selectedValue = select.value;
+    const nomeDiv = document.getElementById('arquetipo-nome');
+    const bonusInput = document.getElementById('arquetipo-bonus');
+    const penalidadeInput = document.getElementById('arquetipo-penalidade');
+    
+    if (selectedValue && selectedValue !== 'custom') {
+        const arq = arquetipos[selectedValue];
+        nomeDiv.textContent = arq.nome;
+        bonusInput.value = arq.bonus;
+        penalidadeInput.value = arq.penalidade;
+        bonusInput.readOnly = true; penalidadeInput.readOnly = true;
+        bonusInput.style.opacity = '0.8'; penalidadeInput.style.opacity = '0.8';
+    } else {
+        nomeDiv.textContent = (selectedValue === 'custom') ? 'Arquétipo Customizado' : '';
+        bonusInput.value = ''; penalidadeInput.value = '';
+        bonusInput.readOnly = false; penalidadeInput.readOnly = false;
+        bonusInput.style.opacity = '1'; penalidadeInput.style.opacity = '1';
+    }
+}
+
+function addWeaponRow(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    newRow.innerHTML = `<td><input type="text" placeholder="Nome da arma"></td><td><input type="text" placeholder="PdF +0"></td><td><input type="text" placeholder="Propriedades"></td><td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>`;
+}
+
+function addTalentDisadvantageRow(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    const placeholders = tableId === 'talentos-vantagens' 
+        ? { name: "Nome do talento/vantagem", effect: "Efeito resumido", cost: "Ex: 2 PE, Única" }
+        : { name: "Nome da desvantagem", effect: "Efeito resumido", cost: "Ex: -1 Ponto" };
+    newRow.innerHTML = `<td><input type="text" placeholder="${placeholders.name}"></td><td><input type="text" placeholder="${placeholders.effect}"></td><td><input type="text" placeholder="${placeholders.cost}"></td><td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>`;
+}
+
+function addShipWeaponRow(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    const style = `style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"`;
+    newRow.innerHTML = `<td><input type="text" ${style}></td><td><input type="text" ${style}></td><td><input type="text" ${style}></td><td><input type="text" ${style}></td><td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>`;
+}
+
+function addEquipmentRow(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    newRow.innerHTML = `<td><input type="text" placeholder="Nome do item"></td><td><input type="text" placeholder="Descrição do item"></td><td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>`;
+}
+
+function addShipSystemRow(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    const style = `style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"`;
+    
+    // Placeholders diferentes para cada tipo de tabela
+    let placeholderNome = "Nome";
+    let placeholderDesc = "Descrição";
+    
+    if (tableId === 'manobras-dogfight') {
+        placeholderNome = "Nome da manobra";
+    } else if (tableId === 'sistemas-ge') {
+        placeholderNome = "Nome do sistema";
+    } else if (tableId === 'upgrades') {
+        placeholderNome = "Nome do upgrade";
+    }
+    
+    newRow.innerHTML = `<td><input type="text" ${style} placeholder="${placeholderNome}"></td><td><input type="text" ${style} placeholder="${placeholderDesc}"></td><td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>`;
+}
+
+function removeRow(button) {
+    const row = button.parentNode.parentNode;
+    const tbody = row.parentNode;
+    if (tbody.rows.length > 1) {
+        row.remove();
+    } else {
+        const inputs = row.getElementsByTagName('input');
+        for (let i = 0; i < inputs.length; i++) {
+            inputs[i].value = '';
+        }
+    }
+}
+
+/**
+ * NOVA FUNÇÃO PARA UPLOAD DE IMAGEM
+ * Configura um placeholder de imagem para aceitar uploads de arquivos.
+ * @param {string} placeholderId - O ID do elemento div que serve como placeholder.
+ * @param {string} inputId - O ID do elemento input[type=file] escondido.
+ */
+function setupImageUpload(placeholderId, inputId) {
+    const placeholder = document.getElementById(placeholderId);
+    const fileInput = document.getElementById(inputId);
+
+    // Quando o placeholder (a div visível) é clicado, aciona o clique no input de arquivo escondido.
+    placeholder.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    // Quando um arquivo é selecionado no input...
+    fileInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            
+            // Quando o arquivo for lido com sucesso...
+            reader.onload = (e) => {
+                // Define a imagem lida como background do placeholder.
+                placeholder.style.backgroundImage = `url('${e.target.result}')`;
+                // Remove o texto "FOTO ID" ou "NAVE ID".
+                placeholder.innerHTML = ''; 
+            };
+            
+            // Inicia a leitura do arquivo como uma URL de dados (Base64).
+            reader.readAsDataURL(file);
+        }
+    });
+}
+
+// ========================================
+// BANCO DE DADOS DE INSTINTOS DA NAVE
+// ========================================
+const instinctDatabase = {
+    "Arwing - O Anjo de Titânio (Instinto: Heroísmo)": {
+        nome: "Arwing - O Anjo de Titânio (Instinto: Heroísmo)",
+        descricao: `✅ Protocolo de Honra (O Anjo APROVA e pode conceder BÔNUS):
+Proteger os Indefesos: Defender um cargueiro civil, uma cidade ou um aliado com a nave danificada.
+Sacrifício Nobre: Colocar-se entre um aliado e um disparo inimigo; atrair o fogo inimigo para si.
+Trabalho em Equipe: Realizar manobras em formação para dar vantagem a um companheiro.
+Nunca Deixar Ninguém Para Trás: Voltar para resgatar um piloto abatido ou em perigo.
+Enfrentar o Mal Maior: Ignorar inimigos menores para focar no líder da esquadra ou na super-arma.
+
+❌ Violação de Diretriz (O Anjo REJEITA e vai iniciar um CONFLITO):
+Covardia: Fugir de um combate justo ou deixar civis desprotegidos para salvar a própria pele.
+Abandono: Deixar um membro do esquadrão para trás, especialmente se ele pedir ajuda.
+Egoísmo: Ignorar o objetivo principal da missão para perseguir uma vingança pessoal.
+Crueldade Desnecessária: Atacar um piloto que já ejetou ou uma nave que se rendeu.
+Avareza: Priorizar a coleta de destroços valiosos em vez de ajudar um aliado em perigo.`
+    },
+    "Wolfen - O Demônio de Aço (Instinto: Agressividade)": {
+        nome: "Wolfen - O Demônio de Aço (Instinto: Agressividade)",
+        descricao: `O Eco da Wolfen é o de um predador alfa. Ela anseia por dominação, combate e a humilhação do adversário.
+
+✅ Protocolo de Caça (O Demônio APROVA e pode conceder BÔNUS):
+Afirmar Dominância: Atacar o inimigo mais forte, mais famoso ou o líder do esquadrão primeiro.
+Perseguição Implacável: Caçar um inimigo que tenta fugir até os confins da galáxia. Não deixá-lo escapar.
+Finalização Brutal: Usar força excessiva para garantir que o inimigo não tenha chance de contra-atacar.
+Foco na Rivalidade: Priorizar o combate contra um rival declarado (especialmente uma Arwing).
+Exibicionismo: Realizar uma manobra arriscada e humilhante apenas para provar sua superioridade.
+
+❌ Violação de Diretriz (O Demônio REJEITA e vai iniciar um CONFLITO):
+Misericórdia: Poupar um inimigo que está à sua mercê ou aceitar uma rendição.
+Hesitação: Esperar por ordens ou por uma vantagem clara quando um alvo vulnerável se apresenta.
+Paciência: Realizar tarefas passivas como patrulha ou escolta por muito tempo. A nave fica entediada e irritada.
+Recuo Tático: Fugir de um combate, mesmo que esteja em clara desvantagem numérica ou de poder.
+Ignorar um Desafio: Deixar passar uma provocação de um piloto inimigo sem retaliar imediatamente.`
+    }
+};
+
+// ========================================
+// BANCO DE DADOS DE MANOBRAS
+// ========================================
+const manobrasDatabase = {
+    "Manobra de Cobra": {
+        nome: "Manobra de Cobra",
+        descricao: "Permite que você entre \"Na Cauda\" de um alvo que estava em posição \"Engajado\".\nTeste: Você rola 1d6 + Habilidade (H) da sua nave contra 1d6 + Habilidade (H) da nave do alvo.\nCusto Adicional: O piloto sofre 1d6 - Resistencia (R) de dano direto aos seus Pontos de Vida (PV) pela Força-G."
+    },
+    "Quebra de Trava": {
+        nome: "Quebra de Trava",
+        descricao: "Permite que você escape de um inimigo que estava \"Na Sua Cauda\", retornando a posição para \"Engajado\".\nTeste: Você rola 1d6 + Habilidade (H) da sua nave contra 1d6 + Habilidade (H) da nave do seu perseguidor.\nCusto Adicional: O piloto sofre 1d6 - Resistencia (R) de dano direto aos seus Pontos de Vida (PV) pela manobra violenta."
+    },
+    "Tunelamento de Energia": {
+        nome: "Tunelamento de Energia",
+        descricao: "Permite que você entre \"Na Cauda\" de um alvo, e seu próximo ataque contra ele causa +1 de dano adicional.\nTeste: Você rola 1d6 + Habilidade (H) da sua nave contra 1d6 + Habilidade (H) da nave do alvo.\nCusto Adicional: O piloto sofre 1d6 - Resistencia (R) de dano direto aos seus Pontos de Vida (PV) pela aceleração súbita."
+    },
+    "Mergulho do Falcão": {
+        nome: "Mergulho do Falcão",
+        descricao: "Seu próximo ataque neste turno ganha um bônus de +1d6 de dano, mas você não pode realizar Ações de Defesa (Esquiva ou Bloqueio) até o início do seu próximo turno.\nTeste: Você rola 1d6 + Habilidade (H) da sua nave contra 1d6 + Habilidade (H) da nave do alvo.\nCusto Adicional: O piloto sofre 1d6 - Resistencia (R) de dano direto aos seus Pontos de Vida (PV) pela manobra violenta e desorientadora."
+    },
+    "Corte de G-Fluxo": {
+        nome: "Corte de G-Fluxo",
+        descricao: "Uma manobra ousada e de altíssima velocidade onde você rasga o espaço perigosamente perto de uma nave inimiga, fazendo com que o turbulento Vórtice de G-Fluxo da sua nave desestabilize a dele.\nTeste: Requer um Teste de Habilidade (H) da sua nave contra a Habilidade (H) da nave do piloto alvo.\nCusto Adicional: O piloto atacante sofre 1d6 - Resistência (R) de dano direto aos seus Pontos de Vida (PV) pela Força-G e o risco de auto colisão de G-Fluxo.\nEfeito (Sucesso): O piloto alvo deve passar em um Teste de Habilidade (VD 6) ou sofre \"Perda de Controle\". Sua nave é empurrada 2 quadrados em uma direção aleatória e ele perde sua próxima Ação de Combate.\nSucesso Crítico: Se você vencer o teste por 3 ou mais pontos, o alvo sofre \"Colapso de G-Diffuser\". Sua nave sofre 1d6 de dano direto no Casco e o piloto perde suas próximas 1d6-2 (mínimo 1) Ações de Combate.\nEfeito (Falha): O piloto atacante força demais a manobra e entra em seu próprio Vórtice de G-Fluxo. Sua nave sofre 1d6 de dano direto no Casco e ele sofre -1 em sua próxima rolagem de ataque."
+    }
+};
+
+// ========================================
+// SISTEMA DE AUTOCOMPLETE
+// ========================================
+function setupAutocomplete(inputElement, database, onSelect) {
+    const suggestionBox = document.createElement('div');
+    suggestionBox.className = 'autocomplete-suggestions';
+    suggestionBox.style.cssText = `
+        position: absolute;
+        background: rgba(10, 10, 20, 0.95);
+        border: 2px solid #ff6b6b;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        width: 100%;
+        top: 100%;
+        left: 0;
+    `;
+    
+    inputElement.parentNode.style.position = 'relative';
+    inputElement.parentNode.appendChild(suggestionBox);
+    
+    // Evento de digitação
+    inputElement.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+        suggestionBox.innerHTML = '';
+        
+        if (searchTerm.length < 2) {
+            suggestionBox.style.display = 'none';
+            return;
+        }
+        
+        // Filtrar manobras que contêm o termo de busca
+        const matches = Object.keys(database).filter(key => 
+            key.toLowerCase().includes(searchTerm)
+        );
+        
+        if (matches.length === 0) {
+            suggestionBox.style.display = 'none';
+            return;
+        }
+        
+        // Criar lista de sugestões
+        matches.forEach(key => {
+            const item = document.createElement('div');
+            item.className = 'autocomplete-item';
+            item.textContent = key;
+            item.style.cssText = `
+                padding: 10px;
+                cursor: pointer;
+                color: #ff6b6b;
+                border-bottom: 1px solid rgba(255, 107, 107, 0.2);
+                font-family: 'Rajdhani', sans-serif;
+            `;
+            
+            // Hover effect
+            item.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(255, 107, 107, 0.2)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+            });
+            
+            // Click para selecionar
+            item.addEventListener('click', function() {
+                const selected = database[key];
+                onSelect(selected);
+                suggestionBox.style.display = 'none';
+            });
+            
+            suggestionBox.appendChild(item);
+        });
+        
+        suggestionBox.style.display = 'block';
+    });
+    
+    // Fechar ao clicar fora
+    document.addEventListener('click', function(e) {
+        if (!inputElement.contains(e.target) && !suggestionBox.contains(e.target)) {
+            suggestionBox.style.display = 'none';
+        }
+    });
+}
+
+// Função para adicionar manobra com autocomplete
+function addManeuverRowWithAutocomplete(tableId) {
+    const tbody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    const newRow = tbody.insertRow();
+    const style = `style="color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"`;
+    
+    newRow.innerHTML = `
+        <td style="position: relative;"><input type="text" ${style} class="maneuver-search" placeholder="Digite para buscar..."></td>
+        <td><textarea ${style} class="maneuver-description" placeholder="Descrição" style="min-height: 60px; color: #ff6b6b; border-color: rgba(255, 107, 107, 0.5);"></textarea></td>
+        <td><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+    `;
+    
+    // Setup autocomplete no campo de busca
+    const searchInput = newRow.querySelector('.maneuver-search');
+    const descriptionTextarea = newRow.querySelector('.maneuver-description');
+    
+    setupAutocomplete(searchInput, manobrasDatabase, function(selected) {
+        searchInput.value = selected.nome;
+        descriptionTextarea.value = selected.descricao;
+    });
+}
+
+// Quando o conteúdo da página estiver totalmente carregado, configura os uploads e autocomplete.
+document.addEventListener('DOMContentLoaded', () => {
+    setupImageUpload('pilot-photo-placeholder', 'pilot-photo-upload');
+    setupImageUpload('ship-photo-placeholder', 'ship-photo-upload');
+    
+    // Configurar autocomplete nas linhas existentes de manobras
+    const existingSearchInputs = document.querySelectorAll('.maneuver-search');
+    existingSearchInputs.forEach(input => {
+        const row = input.closest('tr');
+        const descriptionTextarea = row.querySelector('.maneuver-description');
+        
+        setupAutocomplete(input, manobrasDatabase, function(selected) {
+            input.value = selected.nome;
+            descriptionTextarea.value = selected.descricao;
+        });
+    });
+    
+    // Configurar autocomplete para Instinto da Nave
+    const instinctSearchInput = document.getElementById('instinct-search');
+    const instinctDescriptionTextarea = document.getElementById('instinct-description');
+    
+    if (instinctSearchInput && instinctDescriptionTextarea) {
+        setupAutocomplete(instinctSearchInput, instinctDatabase, function(selected) {
+            instinctSearchInput.value = selected.nome;
+            instinctDescriptionTextarea.value = selected.descricao;
+        });
+    }
+});
+</script>
+
+</body>
+</html>
